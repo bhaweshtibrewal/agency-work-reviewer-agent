@@ -1,0 +1,14 @@
+{
+  "name": "agency-work-reviewer-agent",
+  "description": "Reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list. Use it to split must-fix from suggested changes, write one numbered item per error, link each flag to its cell and prepare a short brand guide and brief for a new agency.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "agency-work-reviewer-agent",
+      "source": "./",
+      "description": "Reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list. Use it to split must-fix from suggested changes, write one numbered item per error, link each flag to its cell and prepare a short brand guide and brief for a new agency."
+    }
+  ]
+}

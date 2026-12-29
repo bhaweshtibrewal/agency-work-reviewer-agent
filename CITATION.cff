@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Agency Work Reviewer Agent"
+abstract: "Agency Work Reviewer Agent is a free, open-source AI agent skill. It reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list."
+authors:
+  - given-names: "Bhawesh"
+    family-names: "Tibrewal"
+repository-code: "https://github.com/bhaweshtibrewal/agency-work-reviewer-agent"
+url: "https://github.com/bhaweshtibrewal/xtarvrse-skills"
+license: Apache-2.0
+version: "0.1.0"
+date-released: 2026-12-30
+keywords:
+  - "AI reviewer for agency deliverables"
+  - "agency feedback fix list"
+  - "creative review checklist"
+  - "campaign sheet review"
+  - "must-fix vs suggested changes"
+  - "agency brief template"
+  - "marketing agency quality control"
+  - "AI agent skill"
+  - "Agent Skills format"
+  - "Claude skill"
+  - "Claude Code skill"
+  - "ChatGPT skill"
+  - "Gemini skill"
+  - "Codex skill"
+  - "AGENTS.md"
