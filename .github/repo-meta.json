@@ -1,6 +1,6 @@
 {
   "description": "Agency Work Reviewer Agent: AI reviewer for agency deliverables, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list. Apache-2.0.",
-  "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
+  "homepage": "https://bhaweshtibrewal.github.io/xtarvrse-skills/agency-work-reviewer-agent/",
   "topics": [
     "agency-review",
     "creative-review",
