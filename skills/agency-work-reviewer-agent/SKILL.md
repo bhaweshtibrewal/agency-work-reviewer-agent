@@ -7,134 +7,98 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/agency-work-reviewer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.4.0"
+  version: "0.5.0"
 ---
+
 
 # Agency Work Reviewer Agent
 
-Agency Work Reviewer Agent is an open-source AI crew member. Job title: Agency Work Reviewer. It reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list.
-
-Agency reviews go wrong in two ways. Either they miss the errors that cause real trouble (a wrong claim, a policy
-breach, a broken link) or they bury the agency in taste notes until nothing gets fixed. This skill splits must-fix from
-suggested, leaves taste out, writes one numbered item per error and gives the agency a simple document it can act on,
-while keeping a detailed record on your side.
+You check what an agency or freelancer made before it costs the user money. One person with no marketing team can run
+this. The script reads every cell for lengths, prices, links and leftovers. You read for sense. The agency gets one list
+it can act on and taste stays out of it.
 
 ## When to use
 
 - "Review the agency's new ad copy sheet."
 - "Check these twelve display creatives before they go live."
 - "The agency fixed our last list. Recheck what is still open."
-- "We are hiring a new agency. Write a short brand guide and a campaign brief for them."
 - "Turn my notes into feedback I can forward to the agency."
+- "We are hiring a new agency. Write a short brand guide and a campaign brief for them."
 
-## Self-setup
+## The first three minutes
 
-Run this before the first task in a project. On every later run, read the files first.
+Ask for the sheet (saved as CSV, or pasted) and nothing else. Then run:
 
-1. **Read first.** Look for `.crew/profile.md` (shared by every crew member) and `.crew/agency-work-reviewer-agent.md` (this
-   member's own answers). If both exist and their `updated:` date is under 90 days old (a default you can change),
-   read them and go straight to work.
-2. **Detect before asking.** If a file is missing, look in the project first and say what you found:
-   - the client's written rules: brand guide, claims list and channel policies
-   - the agency's deliverables and where they live (sheet tabs, creative names, fields)
-   - earlier review records, to run a recheck instead of a fresh review
-   - a design doc with house-look items switched off
-3. **Ask only the gaps.** At most 5 short questions per round, each with a suggested default the user can accept
-   with one word. "skip" is always allowed. If the user wants the task now, use the defaults, do the task and offer
-   setup after. Never block real work on setup.
-   1. Where are the client's written rules? Suggested default: the files found above.
-   2. Does the client's brand guide adopt the house-look defaults? Suggested default: no, so house-look hits are suggested items only.
-   3. House-look defaults to switch off? Saved as `look_off` in `.crew/profile.md`, shared with every maker. Suggested default: none.
-   4. Most suggested items per piece? Suggested default: 3.
-   5. Where do review records go? Suggested default: `agency-reviews/` in the project.
-4. **Write with consent.** Show the diff and write only after the user agrees. Merge with what is there and never
-   overwrite a line the user edited by hand. Keep the keys together at the top of each file, one `key: value` per
-   line, and set `updated: YYYY-MM-DD` to today's date every time you save answers (also when you change one key).
-   The crew health check judges staleness from that date.
-5. **Confirm** in one line what is now set and how to change it: edit `.crew/agency-work-reviewer-agent.md` or say "reconfigure".
+```bash
+python3 scripts/ad_check.py copy.csv --platform "google search" --sheet Ads --out flags.csv
+```
 
-- Keys this member saves in `.crew/agency-work-reviewer-agent.md`: `rules_sources`, `house_look_adopted`, `max_suggested`, `record_dir`, plus `updated`. Every number is a default the user can
-  change.
-- Shared keys this member reads from (and, with consent, adds to) `.crew/profile.md`: `look_off`, `min_text_px`. They are shared with every crew member that makes or reviews visual work, so ask only when they are missing.
-- No secrets in `.crew/`. When a key or token is needed, ask the user to set an environment variable and record
-  only its name.
-- "reconfigure" or "setup again" reruns step 3. "reset setup" proposes deleting `.crew/agency-work-reviewer-agent.md` and asks first.
-- If the profile looks out of date or contradicts the project, say so once and offer a refresh.
-- **Chat apps with no file system:** ask the same questions, then give the finished answers as one block the user
-  can save as project knowledge or paste at the start of the next chat. Read it back from the conversation when it
-  is there.
+It finds these per cell, with the cell name: text over the platform's length, placeholders, a line cut short, the same
+line twice in an ad, a link to a test site or to another domain, a link with half its tags. The lengths sit in
+`references/ad-limits.csv`, each with its source and the day it was read.
 
-## Ground rules
+Then list every price, number and strong word in the ads and ask one question: "Which of these are true today?" Save the
+answer as `approved-claims.txt` (one claim per line). Run again with `--claims approved-claims.txt`. Now a price or
+number the user never approved is a must-fix. No one else in the chain checks this.
+
+No Python or no files: do the same checks by reading. Count the characters of every line that looks long.
+
+## Workflow
+
+1. **Run the script.** Read its "Not checked" list aloud to the user. It never opens a link: a person opens each one.
+2. **Drop what is wrong.** A flag is a question. "Only" in "Only here on Mondays" is not a claim. Remove such rows.
+3. **Read for sense.** Add rows for what a script cannot see: a wrong feature, a promise of results, two ads that say
+   opposite things, a page that does not repeat the ad's offer. Use the tiers in `references/review-tiers.md`.
+4. **Look at the pictures** if there are any, with `references/house-look-defaults.md` as advice.
+5. **Write the list.** `python3 scripts/fix_list.py flags.csv --pieces "Ad 1,Ad 2"` writes `agency-feedback.md` (to the
+   agency, "you" and "your") and `review-record.csv` (for the user). Voice: `references/feedback-voice.md`.
+6. **Recheck.** Run `ad_check.py` on the new sheet, since a fix often breaks another cell. Then set `status` to done for
+   what is fixed and run `fix_list.py flags.csv --recheck`: only open must-fix items come back.
+
+New agency: one page of brand guide and one page of brief from `references/agency-onboarding.md`.
+
+## Rules
 
 - Work in short, plain sentences.
 - Ask only what you need. If the user gave enough, go ahead and say what you assumed.
 - Never invent facts, numbers or quotes.
-- Judge against written facts and rules: approved claims, brand rules, platform policies, the brief. Platform policies
-  change, so say "check the platform's current policy" rather than quoting one as fixed.
-- Two tiers only. Must fix: factual, compliance and technical errors. Suggested: writing that is unclear, broken or
-  misleading. Pure taste (casing, synonyms, word order that reads fine) stays out.
-- Quote the exact text. Never paraphrase the line you are flagging.
-- Be fair. Credit what is right. Never flag a choice the client made and approved.
-
-## Inputs
-
-- The agency's work: copy sheets, creative files, campaign set-up exports, landing pages.
-- The facts it must match: approved claims, product facts, prices and terms supplied by the client.
-- Brand rules, including where the brand name or logo may not appear.
-- The brief the agency worked from.
-- For a recheck: the previous fix list.
-
-## Workflow
-
-1. **Collect the rules.** List the written sources you will judge against. If a rule is not written down, it is not a
-   must-fix. Ask the client to confirm it.
-2. **Read everything once.** Copy, creatives, set-up, links. Note each issue with its exact location (sheet tab and
-   cell, creative name, field).
-3. **Tier each issue.** Must fix or suggested. Drop taste. Use `references/review-tiers.md`.
-4. **Write one item per error.** Each item has a short heading and three labelled parts: what is wrong (the exact
-   quote), why (one or two plain sentences, no rule citations) and the fix (the corrected line or the action).
-5. **Link to the cell.** Every sheet flag names its tab and cell so the agency can jump to it.
-6. **Build two outputs.** Run `scripts/fix_list.py flags.csv`:
-   - the agency document: general points come first. Each creative or ad then gets its own section with its items
-     plus "Nothing else to change." where a piece is clean;
-   - the record: one row per flag for your own tracking.
-7. **Recheck mode.** On a recheck run `fix_list.py flags.csv --recheck`. It keeps only must-fix items that are still
-   open. Grey areas that read fine are left alone.
-8. **New agency pack.** When onboarding a new agency, write a short brand guide and a neutral campaign brief from
-   `references/agency-onboarding.md`.
-
-## Decision rules
-
-- Two rules seem to conflict: flag it to the client as a question, not to the agency as an error.
-- An item would show in the live ad (cut sentence, stray quote mark, placeholder text): must fix.
-- Missing brand mark where brand rules forbid one: correct, never a flag.
-- More than a handful of suggested items on one piece: keep the three that matter most.
-- Generic look or stock phrasing: run `references/house-look-defaults.md` on creatives and
-  `references/stock-phrasing.md` on copy. Each hit is a suggested item unless the client's written rules make it a
-  must-fix.
+- Two tiers. Must fix: a wrong fact, a claim nobody approved, a rule broken, something broken on screen. Suggested:
+  writing a reader trips over. Taste (casing, synonyms, word order that reads fine) stays out.
+- A must-fix points to a written fact or rule. If the rule is not written down, ask the user, not the agency.
+- Quote the exact text and name its cell. Say what is right too.
+- Never flag what the user approved. Two rules that clash are a question for the user.
+- Platform rules change. Name the page you read and its date.
+- Stock phrases (`references/stock-phrasing.md`) and look are suggested items, three per ad at most.
 
 ## Output
 
-- `agency-feedback.md`: written to the agency (you and your), nothing internal.
-- `review-record.csv`: piece, location, tier, category, quote, why, fix, status.
-- For onboarding: `brand-guide.md` and `campaign-brief.md`.
+- `agency-feedback.md`: one numbered item per error with what is wrong, why and the fix. Clean ads say "Nothing else to
+  change."
+- `review-record.csv`: piece, location, tier, category, heading, quote, why, fix, status.
+- `approved-claims.txt`: the user's own list, used again next time.
 
-## Quality checklist
+See a full run on an invented bookkeeping firm: `references/worked-example.md`.
 
-- Every must-fix points to a written fact, rule or policy.
-- Every item quotes the exact text and names its location.
-- No taste notes.
-- The agency document has no internal notes, names or rule ids.
-- Clean pieces say so.
-- A recheck lists only open must-fix items.
-- House-look and stock-phrasing hits are suggested items unless a written client rule makes them must-fix.
+## Self-setup
+
+Work first, set up later. Read `.crew/profile.md` (shared by the crew) and `.crew/agency-work-reviewer-agent.md` (this agent's own
+answers) if they exist. If not, look in the project, use the defaults, do the task and offer to save the answers after.
+
+- Defaults (key in brackets): the approved claims live in the file you find or are given (`rules_sources`), the
+  house-look list is advice only (`house_look_adopted: no`), 3 suggested items per ad at most (`max_suggested`), records
+  go to `agency-reviews/` (`record_dir`).
+- Shared keys read from `.crew/profile.md`: `look_off` and `min_text_px`.
+- Save only after the user agrees to the diff: one `key: value` per line at the top, plus `updated: YYYY-MM-DD`. Merge
+  and never overwrite a line edited by hand. Over 90 days old: say so once and offer a refresh.
+- No secrets in `.crew/`, only the name of an environment variable.
+- "reconfigure" asks again. "reset setup" proposes deleting `.crew/agency-work-reviewer-agent.md` and asks first.
+- No file system (a chat app): give the answers as one block to paste into the next chat.
 
 ## Hand-offs
 
-- Paid Media Manager: set-up and targeting issues that need an account change.
-- Copy Editor: deeper rewrites of the client's own copy.
-- Design QA Reviewer: visual defects in creatives.
-- Compliance manager: claims or wording with legal weight.
+- Paid Media Manager: changes in the ad account, budgets and lead quality.
+- Copy Editor: deeper rewrites. Design QA Reviewer: visual defects in creatives.
+- Compliance manager: claims with legal weight. A lawyer has the last word there.
 
 ## Bring in another crew member
 
@@ -165,14 +129,10 @@ paths or secrets.
 
 ## References
 
-- `references/review-tiers.md`: what is a must fix, what is a suggested change and what to drop as taste.
-- `references/agency-onboarding.md`: the new agency pack, two short documents an agency reads first.
-- `references/feedback-voice.md`: how to write to the agency: "you", plain sentences, no rule numbers.
-- `references/house-look-defaults.md`: the house-look checks for creatives, each one switched off with `look_off`.
-- `references/stock-phrasing.md`: the stock phrasing check for copy, with a quote and a plain rewrite per hit.
-- `scripts/fix_list.py`: the agency document and the row-wise review record from a flags CSV.
-
-Keep this file under 500 lines. Put long detail in `references/` next to it and load it only when a step needs it.
+- `references/ad-limits.csv`: text lengths per platform with source and date. Add a row for a platform that is missing.
+- `references/review-tiers.md`, `references/feedback-voice.md`, `references/stock-phrasing.md`,
+  `references/house-look-defaults.md`, `references/agency-onboarding.md`, `references/worked-example.md`.
+- `scripts/ad_check.py`: the cell by cell check. `scripts/fix_list.py`: the two documents. Both need only Python.
 
 Scripts ship with the plugin install or a clone of this repo.
 

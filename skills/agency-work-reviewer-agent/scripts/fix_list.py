@@ -15,8 +15,17 @@ TIERS = {"must": "Must fix", "suggest": "Suggested"}
 
 
 def load(path):
-    with open(path, newline="", encoding="utf-8") as fh:
-        return list(csv.DictReader(fh))
+    try:
+        with open(path, newline="", encoding="utf-8-sig") as fh:
+            reader = csv.DictReader(fh)
+            names = reader.fieldnames or []
+            rows = [{k: v or "" for k, v in r.items() if k} for r in reader]
+    except (OSError, UnicodeDecodeError) as e:
+        raise SystemExit(f"fix_list: cannot read {path}: {e}")
+    gone = [c for c in ("piece", "tier", "heading", "quote", "why", "fix") if c not in names]
+    if gone:
+        raise SystemExit(f"fix_list: {path} has no column named " + ", ".join(gone))
+    return rows
 
 
 def select(rows, recheck=False):

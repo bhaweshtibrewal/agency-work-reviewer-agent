@@ -1,7 +1,7 @@
 {
   "name": "agency-work-reviewer-agent",
   "description": "Use when an outside agency has sent work to check: ad copy in a sheet, display creatives before they go live, a campaign set-up or a second look at a list they say they fixed. Also for turning your own notes into feedback you can forward and for a short brand guide and brief for a new agency. Reads against your written rules, splits must-fix from suggested, quotes the exact text and names the cell. Leaves taste out. Includes a script that writes the agency document and your own record. Not for set-up changes in the ad account (use paid-media-manager-agent) or visual defects in creatives (use design-qa-reviewer-agent).",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },

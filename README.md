@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/agency-work-reviewer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/agency-work-reviewer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,21 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Agency Work Reviewer Agent** is a free, open-source AI agent skill. It reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+<h3>Finds the $9 that should say $12, with its cell</h3>
+
+`ad_check.py` reads a copy sheet cell by cell. A captured run on the invented sheet in `examples/`, first lines:
+
+```text
+Read 4 ads, 20 cells: 10 must fix, 1 suggested
+
+MUST  Ads!D3  Number is not in the approved claims: "Plans From $9 a Month"
+      "$9" is not in the claims list. Use the approved figure or ask the client to approve this one.
+MUST  Ads!F3  Description is too long: "Send receipts by phone. We sort, match and file them, so you can get back to the counter and"
+      It has 92 characters and google search takes 90. Cut 2 or more.
+```
+
+It also finds links to a test site, half tagged links, placeholders and repeated lines. Then it says what it did not check.
 
 <h3>Must fix apart from suggested</h3>
 
@@ -52,6 +67,8 @@ It credits what is right and never flags a choice you made and approved.
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
+- Reads a copy sheet cell by cell with `scripts/ad_check.py`: length per platform, unapproved prices and numbers, placeholders, repeated lines, broken or half tagged links.
+- Keeps the text lengths for Google, Microsoft, LinkedIn and Meta ads in one file, each with its source and date.
 - Judges agency work only against written facts, rules and policies.
 - Splits issues into must fix (factual, compliance, technical) and suggested (unclear writing). Taste stays out.
 - Writes a separate numbered entry for each error, in three parts: what is wrong (exact quote), why and the fix.
@@ -72,6 +89,7 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/agency-work-reviewer-agent
 cd agency-work-reviewer-agent/examples
+python3 ../skills/agency-work-reviewer-agent/scripts/ad_check.py copy-sheet.csv --claims approved-claims.txt --sheet Ads
 python3 ../skills/agency-work-reviewer-agent/scripts/fix_list.py flags.csv --pieces "Spring ad 1,Spring ad 2" --out out && cat out/agency-feedback.md
 python3 ../skills/agency-work-reviewer-agent/scripts/fix_list.py flags.csv --recheck --out again
 ```
@@ -107,10 +125,9 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/agency-work-reviewer-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It finds the client's written rules and earlier review records, then asks whether the brand guide adopts the house-look defaults. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+The skill works first and sets up later. Give it the copy sheet and it returns flags at once. It then asks one question:
+which prices and claims are true. It can save your answers in `.crew/agency-work-reviewer-agent.md`, next to `.crew/profile.md` (shared by every crew
+member), after you agree. Say "reconfigure" later to change them. No secrets are stored, only environment variable names.
 
 ## How it works
 
@@ -270,9 +287,11 @@ Installer commands change between versions. If one fails, check it against your 
 ```text
 skills/agency-work-reviewer-agent/SKILL.md  the workflow (Agent Skills format)
 AGENTS.md                         the same workflow for other agents
-skills/agency-work-reviewer-agent/references/   review tiers, agency onboarding, feedback voice, house look, stock phrasing
+skills/agency-work-reviewer-agent/references/   ad lengths, review tiers, new agency pack, voice, house look, stock phrasing, worked example
 skills/agency-work-reviewer-agent/scripts/fix_list.py   agency document and review record from a flags CSV
 tests/                            plain-assert tests (python3 tests/run_all.py)
+skills/agency-work-reviewer-agent/scripts/ad_check.py   the cell by cell check
+examples/                         an invented copy sheet, claims list and flags
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
 .claude-plugin/marketplace.json   single-plugin marketplace
@@ -290,7 +309,6 @@ CITATION.cff                      how to cite this repo
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
 gitleaks detect --source .
-python3 tests/run_all.py   # the tests: standard library only, no network
 python3 tests/run_all.py   # the tests: standard library only, no network
 pip install skills-ref && agentskills validate skills/agency-work-reviewer-agent   # the skills-ref package installs agentskills
 ```

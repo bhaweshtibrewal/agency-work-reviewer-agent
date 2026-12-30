@@ -1,0 +1,16 @@
+platform,field,recommended,max,wide_counts_double,source,read_on
+google search,headline,,30,yes,https://support.google.com/google-ads/answer/7684791,2026-12-31
+google search,description,,90,yes,https://support.google.com/google-ads/answer/7684791,2026-12-31
+google search,path,,15,yes,https://support.google.com/google-ads/answer/7684791,2026-12-31
+google search,sitelink,,25,yes,https://support.google.com/google-ads/answer/2375416,2026-12-31
+google search,callout,,25,yes,https://support.google.com/google-ads/answer/6079510,2026-12-31
+google display,headline,,30,yes,https://support.google.com/google-ads/answer/7005917,2026-12-31
+google display,long headline,,90,yes,https://support.google.com/google-ads/answer/7005917,2026-12-31
+microsoft search,headline,,30,yes,https://learn.microsoft.com/en-us/advertising/campaign-management-service/responsivesearchad,2026-12-31
+microsoft search,description,,90,yes,https://learn.microsoft.com/en-us/advertising/campaign-management-service/responsivesearchad,2026-12-31
+microsoft search,path,,15,yes,https://learn.microsoft.com/en-us/advertising/campaign-management-service/responsivesearchad,2026-12-31
+linkedin,headline,70,200,no,https://www.linkedin.com/help/lms/answer/a426534,2026-12-31
+linkedin,primary text,150,3000,no,https://www.linkedin.com/help/lms/answer/a426534,2026-12-31
+linkedin,description,100,300,no,https://www.linkedin.com/help/lms/answer/a426534,2026-12-31
+meta,headline,27,,no,https://www.facebook.com/business/ads-guide/update/image/facebook-feed,2026-12-31
+meta,primary text,50,,no,https://www.facebook.com/business/ads-guide/update/image/facebook-feed,2026-12-31

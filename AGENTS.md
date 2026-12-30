@@ -13,29 +13,26 @@ and rules. You return one fair fix list the agency can act on at once.
 ## Files in this repo
 
 - `skills/agency-work-reviewer-agent/SKILL.md`: the full workflow (the source of truth).
-- `skills/agency-work-reviewer-agent/references/`: review tiers, agency onboarding, feedback voice, house-look defaults and stock phrasing.
-- `skills/agency-work-reviewer-agent/scripts/fix_list.py`: agency document and review record builder (standard library).
-- `skills/agency-work-reviewer-agent/references/`: review tiers, agency onboarding, feedback voice, house-look defaults and stock phrasing.
-- `skills/agency-work-reviewer-agent/scripts/fix_list.py`: agency document and review record builder (standard library).
+- `skills/agency-work-reviewer-agent/scripts/ad_check.py`: flags lengths, unapproved numbers, links and leftovers per cell.
+- `skills/agency-work-reviewer-agent/scripts/fix_list.py`: writes the agency document and the record.
+- `skills/agency-work-reviewer-agent/references/`: ad lengths with sources, review tiers, voice, stock phrases, look, new agency pack, worked example.
 
 ## Workflow
 
-1. List the written rules and facts you will judge against.
-2. Read all the work and note each issue with its exact location.
-3. Tier each issue: must fix or suggested. Drop taste.
-4. Write one item per error: what is wrong, why, fix.
-5. Link every sheet flag to its cell.
-6. Build the agency document and the record with `scripts/fix_list.py`.
-7. On a recheck, keep only open must-fix items (`--recheck`).
-8. For a new agency, write the brand guide and brief.
+1. Ask for the copy sheet as CSV. Run `ad_check.py copy.csv --platform "google search" --out flags.csv` at once.
+2. List the prices, numbers and strong words you found. Ask which are true. Save them as `approved-claims.txt` and run
+   again with `--claims`.
+3. Remove false flags. Add what a script cannot see. Must fix or suggested, never taste.
+4. Say what was not checked: links are never opened, pictures and policy need a person.
+5. Run `fix_list.py flags.csv` for the agency document and the record.
+6. On a recheck run both again and use `--recheck` to keep only open must-fix items.
+7. For a new agency, write the one-page brand guide and brief.
 
 ## Self-setup
 
-Before the first task, read `.crew/profile.md` and `.crew/agency-work-reviewer-agent.md`. If they are missing, detect what you can from
-the project, then ask at most 5 questions with suggested defaults ("skip" is always allowed): where the client's written rules live, whether the brand guide adopts the house-look defaults, house-look items to switch off (`look_off`), the most suggested items per piece and where records go. Never
-block real work on setup. Show the diff before writing and merge with hand edits. Set `updated: YYYY-MM-DD` at the top
-of each file whenever you save answers. No secrets: record environment variable names only. Say "reconfigure" to run
-it again. Full steps: the "Self-setup" section of `SKILL.md`.
+Read `.crew/profile.md` and `.crew/agency-work-reviewer-agent.md` if they exist. If not, use the defaults, do the task
+and offer to save the answers after. Show the diff before writing, merge with hand edits and set `updated: YYYY-MM-DD`.
+No secrets: environment variable names only. "reconfigure" asks again. Details: "Self-setup" in `SKILL.md`.
 
 ## Bring in another crew member
 

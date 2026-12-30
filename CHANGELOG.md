@@ -2,6 +2,14 @@
 
 All notable changes to Agency Work Reviewer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New `scripts/ad_check.py`: reads a copy sheet cell by cell and flags text over the platform's length, prices and numbers nobody approved, placeholders, repeated lines and broken, half tagged or test links. It writes the file `fix_list.py` reads.
+- New `references/ad-limits.csv`: text lengths for Google, Microsoft, LinkedIn and Meta ads, each with its source and the day it was read.
+- New `references/worked-example.md`: one invented sheet from first run to recheck.
+- `SKILL.md` is shorter and gives a first result from the sheet alone. Setup questions come after the work.
+- `fix_list.py` names a missing column instead of stopping with an error trace.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.

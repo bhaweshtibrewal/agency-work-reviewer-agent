@@ -31,3 +31,17 @@ def test_render_general_first_and_clean_pieces():
 def test_item_has_three_parts_and_location():
     t = fl.item(1, row("A", "must"))
     assert "What is wrong:" in t and "Why:" in t and "Fix:" in t and "Sheet1!B4" in t
+
+
+def test_empty_and_wrong_files_are_named_not_passed():
+    import tempfile
+    for text in ("", "piece,tier\nA,must\n"):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = pathlib.Path(tmp, "f.csv")
+            p.write_text(text)
+            try:
+                fl.load(p)
+            except SystemExit as e:
+                assert "no column named" in str(e)
+            else:
+                raise AssertionError(text)
