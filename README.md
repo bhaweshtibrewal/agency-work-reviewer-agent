@@ -1,25 +1,82 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Agency Work Reviewer Agent: Reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="Agency Work Reviewer Agent: Reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Agency Work Reviewer Agent: AI reviewer for agency deliverables
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/agency-work-reviewer-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/agency-work-reviewer-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/agency-work-reviewer-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/agency-work-reviewer-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/agency-work-reviewer-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/agency-work-reviewer-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/agency-work-reviewer-agent/SKILL.md)
+<h3>Send your agency one fix list they can act on, with every error quoted.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/agency-work-reviewer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of fix_list.py: numbered items quote the exact text and cell, and the clean ad says nothing else to change." width="100%"></picture></p>
 
 </div>
 
 **Agency Work Reviewer Agent** is a free, open-source AI agent skill. It reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>Must fix apart from suggested</h3>
+
+<img align="right" src="assets/row-1.svg" alt="Must fix apart from suggested: quoted from the worked example" width="470">
+
+A wrong price comes first. Writing notes come second and taste is left out.
+
+<br clear="all">
+
+<h3>A recheck lists only what is open</h3>
+
+<img align="right" src="assets/row-2.svg" alt="A recheck lists only what is open: a captured run" width="470">
+
+Run it again after the agency replies and only must-fix items still open come back.
+
+<br clear="all">
+
+<h3>Fair to the agency</h3>
+
+<img align="right" src="assets/row-3.svg" alt="Fair to the agency: quoted from the worked example" width="470">
+
+It credits what is right and never flags a choice you made and approved.
+
+<br clear="all">
+
+**What it won't do:** set-up changes in the ad account (use the [Paid Media Manager Agent](https://github.com/bhaweshtibrewal/paid-media-manager-agent)) or visual defects in creatives (use the [Design QA Reviewer Agent](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+- Judges agency work only against written facts, rules and policies.
+- Splits issues into must fix (factual, compliance, technical) and suggested (unclear writing). Taste stays out.
+- Writes a separate numbered entry for each error, in three parts: what is wrong (exact quote), why and the fix.
+- Links each sheet flag to its tab and cell.
+- Builds a simple agency document plus a row-wise record with `scripts/fix_list.py`. Clean pieces say "Nothing else to change."
+- Runs lean rechecks that keep only open must-fix items.
+- Writes a one-page brand guide and campaign brief for a new agency.
+- Runs a configurable generic-look never-list on creatives and a stock-phrasing check on copy.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/agency-work-reviewer-agent
+cd agency-work-reviewer-agent/examples
+python3 ../skills/agency-work-reviewer-agent/scripts/fix_list.py flags.csv --pieces "Spring ad 1,Spring ad 2" --out out && cat out/agency-feedback.md
+python3 ../skills/agency-work-reviewer-agent/scripts/fix_list.py flags.csv --recheck --out again
+```
+
+</details>
 
 ## Quick install
 
@@ -45,16 +102,35 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
-- Judges agency work only against written facts, rules and policies.
-- Splits issues into must fix (factual, compliance, technical) and suggested (unclear writing). Taste stays out.
-- Writes a separate numbered entry for each error, in three parts: what is wrong (exact quote), why and the fix.
-- Links each sheet flag to its tab and cell.
-- Builds a simple agency document plus a row-wise record with `scripts/fix_list.py`. Clean pieces say "Nothing else to change."
-- Runs lean rechecks that keep only open must-fix items.
-- Writes a one-page brand guide and campaign brief for a new agency.
-- Runs a configurable generic-look never-list on creatives and a stock-phrasing check on copy.
+## First run
+
+On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
+`.crew/agency-work-reviewer-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
+defaults. It finds the client's written rules and earlier review records, then asks whether the brand guide adopts the house-look defaults. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
+variable names.
+
+## How it works
+
+1. The skill is one folder: `skills/agency-work-reviewer-agent/SKILL.md`.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown: no binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Work in short, plain sentences.
+- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
+- Never invent facts, numbers or quotes.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
 
 ## When to use it
 
@@ -72,27 +148,10 @@ Here are the agency's twelve display creatives, their copy sheet and our approve
 and give me one document I can forward to the agency plus a record for us.
 ```
 
-## How it works
+</details>
 
-1. The skill is one folder: `skills/agency-work-reviewer-agent/SKILL.md`.
-2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
-
-## Rules it follows
-
-From `SKILL.md`, word for word:
-
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes.
-
-## First run
-
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/agency-work-reviewer-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It finds the client's written rules and earlier review records, then asks whether the brand guide adopts the house-look defaults. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -100,7 +159,7 @@ Agency Work Reviewer Agent is one folder in the open Agent Skills format (`skill
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install agency-work-reviewer-agent@xtarvrse-skills` or copy `skills/agency-work-reviewer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install agency-work-reviewer-agent@bhaweshtibrewal` or copy `skills/agency-work-reviewer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/agency-work-reviewer-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -123,15 +182,20 @@ mkdir -p ~/.agents/skills && cp -R agency-work-reviewer-agent/skills/agency-work
 
 Helper scripts run only where the agent can run code. The Gemini app and the Claude API give them no internet access.
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is Agency Work Reviewer Agent?
 
-Agency Work Reviewer Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list.
+Agency Work Reviewer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list.
 
 ### Is Agency Work Reviewer Agent a Claude skill?
 
-Yes. Agency Work Reviewer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. Agency Work Reviewer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does Agency Work Reviewer Agent work with ChatGPT and Gemini?
 
@@ -153,13 +217,18 @@ Run `npx skills add bhaweshtibrewal/agency-work-reviewer-agent`. The other route
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install agency-work-reviewer-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install agency-work-reviewer-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -191,6 +260,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -204,7 +278,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -224,6 +298,8 @@ pip install skills-ref && agentskills validate skills/agency-work-reviewer-agent
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
 
+</details>
+
 ## About the maker
 
 Built by **Bhawesh Tibrewal**, an AI entrepreneur helping the world adapt to AI. His ventures:
@@ -242,4 +318,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Agency Work Reviewer Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)

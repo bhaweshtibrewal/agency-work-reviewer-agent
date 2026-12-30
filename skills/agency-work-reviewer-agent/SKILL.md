@@ -1,13 +1,13 @@
 ---
 name: agency-work-reviewer-agent
 description: >-
-  Reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list. Use it to split must-fix from suggested changes, write one numbered item per error, link each flag to its cell and prepare a short brand guide and brief for a new agency.
+  Use when an outside agency has sent work to check: ad copy in a sheet, display creatives before they go live, a campaign set-up or a second look at a list they say they fixed. Also for turning your own notes into feedback you can forward and for a short brand guide and brief for a new agency. Reads against your written rules, splits must-fix from suggested, quotes the exact text and names the cell. Leaves taste out. Includes a script that writes the agency document and your own record. Not for set-up changes in the ad account (use paid-media-manager-agent) or visual defects in creatives (use design-qa-reviewer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/agency-work-reviewer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Agency Work Reviewer Agent
@@ -157,8 +157,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `agency-work-reviewer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/agency-work-reviewer-agent and opens a pull request that adds the
-  text to `skills/agency-work-reviewer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/agency-work-reviewer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

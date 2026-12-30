@@ -1,12 +1,16 @@
 {
   "name": "agency-work-reviewer-agent",
-  "description": "Reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list. Use it to split must-fix from suggested changes, write one numbered item per error, link each flag to its cell and prepare a short brand guide and brief for a new agency.",
-  "version": "0.1.0",
+  "description": "Use when an outside agency has sent work to check: ad copy in a sheet, display creatives before they go live, a campaign set-up or a second look at a list they say they fixed. Also for turning your own notes into feedback you can forward and for a short brand guide and brief for a new agency. Reads against your written rules, splits must-fix from suggested, quotes the exact text and names the cell. Leaves taste out. Includes a script that writes the agency document and your own record. Not for set-up changes in the ad account (use paid-media-manager-agent) or visual defects in creatives (use design-qa-reviewer-agent).",
+  "version": "0.2.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
   "homepage": "https://github.com/bhaweshtibrewal/agency-work-reviewer-agent",
   "repository": "https://github.com/bhaweshtibrewal/agency-work-reviewer-agent",
   "license": "Apache-2.0",
-  "keywords": ["marketing", "agent skill", "xtarvrse"]
+  "keywords": [
+    "marketing",
+    "agent skill",
+    "xtarvrse"
+  ]
 }

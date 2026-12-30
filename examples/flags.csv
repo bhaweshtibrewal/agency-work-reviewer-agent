@@ -1,0 +1,3 @@
+piece,location,tier,category,heading,quote,why,fix,status
+Spring ad 1,Ads!C4,must,claim,Price is not the approved one,Plans from $9 a month,The approved price list starts at $12.,Plans from $12 a month,open
+Spring ad 1,Ads!E4,must,link,Link goes to a missing page,example.com/spring-offer,The page shows not found.,Use example.com/offers/spring,done
