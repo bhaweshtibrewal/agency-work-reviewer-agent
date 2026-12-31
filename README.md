@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Agency Work Reviewer Agent: Reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Agency Work Reviewer Agent: Catch the wrong price, the test link and the line too long before an agency's ads go live. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Agency Work Reviewer Agent: AI reviewer for agency deliverables
 
-<h3>Send your agency one fix list they can act on, with every error quoted.</h3>
+<h3>Catch the wrong price, the test link and the line too long before an agency's ads go live.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of fix_list.py: numbered items quote the exact text and cell, and the clean ad says nothing else to change." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of ad_check.py on an invented ad sheet: each flag names the cell, quotes the text and says what to do." width="100%"></picture></p>
 
 </div>
 
@@ -23,11 +23,11 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>Must fix apart from suggested</h3>
+<h3>One list the agency can act on</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Must fix apart from suggested: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="One list the agency can act on: a captured run" width="470">
 
-A wrong price comes first. Writing notes come second and taste is left out.
+The flags become a numbered document in the agency's words, with a record for you.
 
 <br clear="all">
 
@@ -39,11 +39,11 @@ Run it again after the agency replies and only must-fix items still open come ba
 
 <br clear="all">
 
-<h3>Fair to the agency</h3>
+<h3>Never flags what you approved</h3>
 
-<img align="right" src="assets/row-3.svg" alt="Fair to the agency: quoted from the worked example" width="470">
+<img align="right" src="assets/row-3.svg" alt="Never flags what you approved: quoted from the worked example" width="470">
 
-It credits what is right and never flags a choice you made and approved.
+It says what is right too and leaves taste out.
 
 <br clear="all">
 
@@ -89,8 +89,8 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/agency-work-reviewer-agent
 cd agency-work-reviewer-agent/examples
-python3 ../skills/agency-work-reviewer-agent/scripts/ad_check.py copy-sheet.csv --claims approved-claims.txt --sheet Ads
-python3 ../skills/agency-work-reviewer-agent/scripts/fix_list.py flags.csv --pieces "Spring ad 1,Spring ad 2" --out out && cat out/agency-feedback.md
+python3 ../skills/agency-work-reviewer-agent/scripts/ad_check.py copy-sheet.csv --claims approved-claims.txt --sheet Ads | head -8
+python3 ../skills/agency-work-reviewer-agent/scripts/fix_list.py flags.csv --pieces "Spring ad 1,Spring ad 2" --out out && sed -n 5,8p out/agency-feedback.md
 python3 ../skills/agency-work-reviewer-agent/scripts/fix_list.py flags.csv --recheck --out again
 ```
 
