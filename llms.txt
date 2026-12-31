@@ -1,6 +1,6 @@
 # Agency Work Reviewer Agent
 
-> Agency Work Reviewer Agent: AI reviewer for agency deliverables, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list. Free under Apache-2.0.
+> Agency Work Reviewer Agent: AI reviewer for agency deliverables, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Catch the wrong price, the test link and the line too long before an agency's ads go live. Reads against your written rules, splits must-fix from suggested, quotes the exact text and names the cell. Leaves taste out. Free under Apache-2.0.
 
 Agency Work Reviewer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/agency-work-reviewer-agent. Apache-2.0. See NOTICE.
