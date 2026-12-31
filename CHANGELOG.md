@@ -2,6 +2,12 @@
 
 All notable changes to Agency Work Reviewer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+- The page has a new title: "Agency Work Reviewer: catch your agency's mistakes before they go live". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.1
 
 **If you ran `fix_list.py --recheck` in the folder of your record, the done and suggested rows are no longer in that file. Take them from a copy.**
