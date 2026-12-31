@@ -19,24 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Agency Work Reviewer Agent** is a free, open-source AI agent skill. It reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Agency Work Reviewer Agent** is a free, open-source AI agent skill. It reads an agency's ad sheet cell by cell and names the unapproved price, the line too long and the test link. It also reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-<h3>Finds the $9 that should say $12, with its cell</h3>
-
-`ad_check.py` reads a copy sheet cell by cell. A captured run on the invented sheet in `examples/`, first lines:
-
-```text
-Read 4 ads, 20 cells: 10 must fix, 1 suggested
-
-MUST  Ads!D3  Number is not in the approved claims: "Plans From $9 a Month"
-      "$9" is not in the claims list. Use the approved figure or ask the client to approve this one.
-MUST  Ads!F3  Description is too long: "Send receipts by phone. We sort, match and file them, so you can get back to the counter and"
-      It has 92 characters and google search takes 90. Cut 2 or more.
-```
-
-It also finds links to a test site, half tagged links, placeholders and repeated lines. Then it says what it did not check.
 
 <h3>Must fix apart from suggested</h3>
 
@@ -66,6 +51,21 @@ It credits what is right and never flags a choice you made and approved.
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+### Finds the $9 that should say $12, with its cell
+
+`ad_check.py` reads a copy sheet cell by cell. A captured run on the invented sheet in `examples/`, first lines:
+
+```text
+Read 4 ads, 20 cells: 10 must fix, 1 suggested
+
+MUST  Ads!D3  Number is not in the approved claims: "Plans From $9 a Month"
+      "$9" is not in the claims list. Use the approved figure or ask the client to approve this one.
+MUST  Ads!F3  Description is too long: "Send receipts by phone. We sort, match and file them, so you can get back to the counter and"
+      It has 92 characters and google search takes 90. Cut 2 or more.
+```
+
+It also finds links to a test site, half tagged links, placeholders and repeated lines. Then it says what it did not check.
 
 - Reads a copy sheet cell by cell with `scripts/ad_check.py`: length per platform, unapproved prices and numbers, placeholders, repeated lines, broken or half tagged links.
 - Keeps the text lengths for Google, Microsoft, LinkedIn and Meta ads in one file, each with its source and date.
@@ -208,7 +208,7 @@ Helper scripts run only where the agent can run code. The Gemini app and the Cla
 
 ### What is Agency Work Reviewer Agent?
 
-Agency Work Reviewer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list.
+Agency Work Reviewer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It reads an agency's ad sheet cell by cell and names the unapproved price, the line too long and the test link. It also reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list.
 
 ### Is Agency Work Reviewer Agent a Claude skill?
 
