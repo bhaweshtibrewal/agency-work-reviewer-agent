@@ -47,6 +47,17 @@ class Bad(Exception):
     """The input cannot be read. The message goes to the user as it is."""
 
 
+def show(text, most=500):
+    """Text from the sheet, safe on a screen: one line, no control codes, no hidden characters, not endless."""
+    flat = "".join(c for c in " ".join(text.split()) if unicodedata.category(c) not in ("Cc", "Cf"))
+    return flat if len(flat) <= most else flat[:most] + "..."
+
+
+def plain_cell(text):
+    """A cell a spreadsheet shows as text: one that starts like a formula gets an apostrophe in front."""
+    return "'" + text if text.startswith(("=", "+", "-", "@", "\t", "\r")) else text
+
+
 def read_rows(path):
     """Every record of a CSV or tab file as a list of cells. UTF-8, UTF-16 and Windows files all open."""
     try:
@@ -259,27 +270,27 @@ def main(argv=None):
     must = sum(f["tier"] == "must" for f in flags)
     print(f"Read {res['ads']} ads, {res['cells']} cells: {must} must fix, {len(flags) - must} suggested\n")
     for f in flags:
-        print(f"{'MUST' if f['tier'] == 'must' else 'look'}  {f['location']}  {f['heading']}: \"{' '.join(f['quote'].split())}\"\n      {f['why']} {f['fix']}")
+        print(f"{'MUST' if f['tier'] == 'must' else 'look'}  {show(f['location'])}  {f['heading']}: \"{show(f['quote'])}\"\n      {show(f['why'])} {show(f['fix'])}")
     if res["clean"]:
-        print("\nNo flag on: " + ", ".join(res["clean"]))
+        print("\nNo flag on: " + ", ".join(map(show, res["clean"])))
     print("\nNot checked:")
     if claims is None:
         print("- Prices, numbers and strong words: no claims list was given. Run again with --claims.")
     if res["unknown"]:
-        print("- Length, for " + ", ".join(f"{n} ads ({p})" for p, n in res["unknown"].items()) + ". Give --platform.")
+        print("- Length, for " + ", ".join(f"{n} ads ({show(p)})" for p, n in res["unknown"].items()) + ". Give --platform.")
     if res["ignored"]:
-        print("- Columns not read: " + ", ".join(res["ignored"]))
+        print("- Columns not read: " + ", ".join(map(show, res["ignored"])))
     if res["short"]:
         print("- Rows with more cells than the header (a stray comma?): " + ", ".join(map(str, res["short"])))
     if res["urls"]:
         pages = sorted({u.split("?")[0] for u, _ in res["urls"]})
-        print(f"- If the links open. Open {len(pages)} by hand: " + ", ".join(pages))
+        print(f"- If the links open. Open {len(pages)} by hand: " + ", ".join(map(show, pages)))
     print("- Pictures, tone and the platform's current ad policy. A person reads those.")
     if a.out:
-        with open(a.out, "w", newline="", encoding="utf-8") as fh:
+        with open(a.out, "x", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=COLS)
             w.writeheader()
-            w.writerows(flags)
+            w.writerows({k: plain_cell(v) for k, v in f.items()} for f in flags)
         print(f"\nWrote {a.out}")
     return 1 if flags else 0
 

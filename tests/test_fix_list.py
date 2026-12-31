@@ -45,3 +45,46 @@ def test_empty_and_wrong_files_are_named_not_passed():
                 assert "no column named" in str(e)
             else:
                 raise AssertionError(text)
+
+
+def _run_in(tmp, *args):
+    import subprocess
+    import sys
+    return subprocess.run([sys.executable, "-I", str(P), *args], capture_output=True, text=True, timeout=60, cwd=tmp)
+
+
+HEAD = "piece,location,tier,category,heading,quote,why,fix,status\n"
+
+
+def test_an_earlier_file_and_the_input_are_never_written_over():
+    import tempfile
+    for there in ("review-record.csv", "agency-feedback.md"):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = pathlib.Path(tmp)
+            full = HEAD + "A,B4,must,x,H,q,w,f,done\nA,B5,must,x,H,q,w,f,open\n"
+            (t / "review-record.csv" if there == "review-record.csv" else t / "flags.csv").write_text(full)
+            if there == "agency-feedback.md":
+                (t / there).write_text("my own words")
+            before = {p.name: p.read_text() for p in t.iterdir()}
+            r = _run_in(tmp, "review-record.csv" if there == "review-record.csv" else "flags.csv", "--recheck")
+            assert r.returncode == 2 and f"{there} exists" in r.stderr, r.stderr
+            assert {p.name: p.read_text() for p in t.iterdir()} == before
+            assert _run_in(tmp, next(iter(before)) if there == "review-record.csv" else "flags.csv", "--recheck", "--out", "round-2").returncode == 0
+
+
+def test_a_formula_from_the_sheet_stays_text_and_reads_back_the_same():
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        t = pathlib.Path(tmp)
+        (t / "flags.csv").write_text(HEAD + 'A,B4,must,x,H,"=HYPERLINK(""http://a.example"",""a"")",w,f,open\n')
+        assert _run_in(tmp, "flags.csv", "--out", "one").returncode == 0
+        assert "\"'=HYPERLINK" in (t / "one/review-record.csv").read_text()
+        assert _run_in(tmp, "one/review-record.csv", "--out", "two").returncode == 0
+        assert (t / "one/agency-feedback.md").read_text() == (t / "two/agency-feedback.md").read_text()
+        assert 'wrong: "=HYPERLINK' in (t / "two/agency-feedback.md").read_text()
+
+
+def test_nothing_read_is_exit_2():
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        assert _run_in(tmp, "gone.csv").returncode == 2

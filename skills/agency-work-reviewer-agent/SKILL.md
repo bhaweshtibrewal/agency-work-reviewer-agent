@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/agency-work-reviewer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 
@@ -53,7 +53,8 @@ No Python or no files: do the same checks by reading. Count the characters of ev
 5. **Write the list.** `python3 scripts/fix_list.py flags.csv --pieces "Ad 1,Ad 2"` writes `agency-feedback.md` (to the
    agency, "you" and "your") and `review-record.csv` (for the user). Voice: `references/feedback-voice.md`.
 6. **Recheck.** Run `ad_check.py` on the new sheet, since a fix often breaks another cell. Then set `status` to done for
-   what is fixed and run `fix_list.py flags.csv --recheck`: only open must-fix items come back.
+   what is fixed and run `fix_list.py flags.csv --recheck --out round-2`: only open must-fix items come back. Name a new
+   folder each round, because it never writes over an earlier list.
 
 New agency: one page of brand guide and one page of brief from `references/agency-onboarding.md`.
 

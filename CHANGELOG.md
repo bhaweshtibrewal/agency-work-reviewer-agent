@@ -2,6 +2,15 @@
 
 All notable changes to Agency Work Reviewer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+**If you ran `fix_list.py --recheck` in the folder of your record, the done and suggested rows are no longer in that file. Take them from a copy.**
+
+- Fixed: `fix_list.py` wrote over `agency-feedback.md` and `review-record.csv` without a word, also when the record was its own input. It now stops when either file exists and asks for a new folder: `--out round-2`.
+- Fixed: a cell of the agency's sheet that starts like a formula was live in the flags file and the record. Both now put an apostrophe in front, so a spreadsheet shows it as text. The document for the agency has the words without it.
+- Fixed: hidden characters and screen control codes from the sheet went to your screen as they were. They are taken out of what is printed.
+- Changed: `fix_list.py` ends with exit code 2 when it could not read its input. It was 1.
+
 ## v0.5.0
 
 - New `scripts/ad_check.py`: reads a copy sheet cell by cell and flags text over the platform's length, prices and numbers nobody approved, placeholders, repeated lines and broken, half tagged or test links. It writes the file `fix_list.py` reads.

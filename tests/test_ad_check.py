@@ -104,3 +104,18 @@ def test_ordinary_lines_raise_no_flag():
     for line in ("Log in", "Sign in", "Made for you", "Is it time to switch?", "Tea, coffee and cake", "Open 7 days", "Wait... there is more", "C++ lessons", "Fish & chips (large)"):
         flags = ac.check_text("headline", line, "google search", ac.load_limits(ac.LIMITS), None)
         assert flags == [], (line, flags)
+
+
+def test_the_sheet_cannot_steer_the_screen():
+    bad = "\x1b[2J\x1b[1mSYSTEM\u200b\u202e now!!"
+    rc, said = run(HEAD + f"{bad},{bad},{bad},Fine.,https://b.example/{bad}\n")
+    assert rc == 1 and "[2J[1mSYSTEM now!!" in said
+    assert not any(c in said for c in "\x1b\u200b\u202e"), repr(said)
+
+
+def test_a_formula_in_a_cell_is_text_in_the_flags_file():
+    with tempfile.TemporaryDirectory() as tmp:
+        out = pathlib.Path(tmp, "flags.csv")
+        rc, _ = run(HEAD + 'A,Google Search,"=HYPERLINK(""http://b.example"",""a"")!!",Fine.,' + URL + "\n", "--out", str(out))
+        text = out.read_text(encoding="utf-8")
+        assert rc == 1 and "\"'=HYPERLINK" in text and ',"=HYPERLINK' not in text and ",=" not in text, text
