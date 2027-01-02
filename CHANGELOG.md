@@ -2,6 +2,11 @@
 
 All notable changes to Agency Work Reviewer Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.4
+
+- Fixed: `ad_check.py` read a column named "Site link 1" as a link. Every sitelink got a wrong must-fix flag and its length was never checked. It is read as a sitelink now.
+- Fixed: `ad_check.py --out` into a folder that does not exist printed the report and then crashed with exit code 1, the code for "flags found". It now stops first with exit code 2 and writes nothing.
+
 ## v0.5.3
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

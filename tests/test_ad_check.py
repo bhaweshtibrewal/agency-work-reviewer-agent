@@ -119,3 +119,17 @@ def test_a_formula_in_a_cell_is_text_in_the_flags_file():
         rc, _ = run(HEAD + 'A,Google Search,"=HYPERLINK(""http://b.example"",""a"")!!",Fine.,' + URL + "\n", "--out", str(out))
         text = out.read_text(encoding="utf-8")
         assert rc == 1 and "\"'=HYPERLINK" in text and ',"=HYPERLINK' not in text and ",=" not in text, text
+
+
+def test_a_site_link_column_is_read_as_a_sitelink_not_a_url():
+    head = "Headline 1,Site link 1,Site link text,Site link URL,Final URL\n"
+    assert [ac.kind_of(h) for h in head.strip().split(",")] == ["headline", "sitelink", "sitelink", "url", "url"]
+    rc, said = run(head + f"Books for cafes,Our menu for every cafe in town,Prices,{URL},{URL}\n", "--platform", "google search")
+    assert "Link is not a full address" not in said, said
+    assert "Sitelink is too long" in said, said
+
+
+def test_out_into_a_missing_folder_is_refused_before_anything_runs():
+    with tempfile.TemporaryDirectory() as tmp:
+        rc, said = run(HEAD + f"A,Google Search,Books for cafes,We file it for you.,{URL}\n", "--out", str(pathlib.Path(tmp, "nope", "flags.csv")))
+    assert rc == 2 and "ad_check:" in said and "Traceback" not in said, (rc, said)

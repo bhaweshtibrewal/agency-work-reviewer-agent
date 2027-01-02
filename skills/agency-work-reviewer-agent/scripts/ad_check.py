@@ -23,7 +23,7 @@ from urllib.parse import parse_qsl, urlsplit
 
 LIMITS = pathlib.Path(__file__).resolve().parent.parent / "references" / "ad-limits.csv"
 FIELDS = [  # the first pattern that matches a column name wins
-    ("url", r"\b(url|link|landing page|destination)\b"), ("long headline", r"\blong (headline|title)"),
+    ("url", r"\b(url|(?<!site )link|landing page|destination)\b"), ("long headline", r"\blong (headline|title)"),
     ("headline", r"\b(headline|title)\b|^h ?\d+$"), ("description", r"\bdescription\b|^d ?\d+$"),
     ("path", r"\b(display )?path\b"), ("sitelink", r"\bsite ?link\b"), ("callout", r"\bcallout\b"),
     ("primary text", r"\b(primary text|intro(ductory)? text|body|main text)\b"),
@@ -263,6 +263,8 @@ def main(argv=None):
         res = check(read_rows(a.csv), limits, a.platform, claims, a.site, a.sheet)
         if a.out and pathlib.Path(a.out).exists():
             raise Bad(f"{a.out} exists. Give another name, nothing was written")
+        if a.out and not pathlib.Path(a.out).resolve().parent.is_dir():
+            raise Bad(f"the folder for {a.out} does not exist. Make it first, nothing was written")
     except Bad as e:
         print(f"ad_check: {e}", file=sys.stderr)
         return 2
